@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>helper</title><p>BF helper</p>
+<script>
+window.addEventListener('message',async e=>{if(!e.data||e.data.bfget===undefined)return;const out={};for(const n of e.data.bfget){try{out[n]=await (await fetch(n)).blob();}catch(x){out[n]=null;}}e.source.postMessage({bfblobs:out},'*');});
+if(window.opener)window.opener.postMessage({bfready:1},'*');
+</script>
